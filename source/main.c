@@ -68,6 +68,9 @@ static int choice_selected_idx = 0;
 
 static bool choice_active = false;
 static bool was_playing = false;
+static bool apt_pause_active = false;
+static bool player_was_paused_before_apt_pause = false;
+static aptHookCookie apt_hook_cookie;
 
 static UIRect choice_rects[4];
 static const char* choice_types[4];
@@ -76,6 +79,25 @@ static const char* choice_targets[4];
 
 C3D_RenderTarget* top;
 C3D_RenderTarget* bottom;
+
+static void apt_status_hook(APT_HookType hook, void* param) {
+	(void)param;
+
+	if (hook == APTHOOK_ONSUSPEND || hook == APTHOOK_ONSLEEP) {
+		if (!apt_pause_active) {
+			player_was_paused_before_apt_pause = player_is_paused();
+			apt_pause_active = true;
+		}
+		player_pause(true);
+		ndspChnSetPaused(0, true);
+	} else if (hook == APTHOOK_ONRESTORE || hook == APTHOOK_ONWAKEUP) {
+		if (apt_pause_active) {
+			ndspChnSetPaused(0, false);
+			player_pause(player_was_paused_before_apt_pause);
+			apt_pause_active = false;
+		}
+	}
+}
 
 void setup_choice_layout(void) {
 	int count = current_scene.total_choices;
@@ -185,6 +207,7 @@ int main(int argc, char* argv[]) {
 	bottom = C2D_CreateScreenTarget(GFX_BOTTOM, GFX_LEFT);
 
 	player_init();
+	aptHook(&apt_hook_cookie, apt_status_hook, NULL);
 	save_system_init();
 	ui_init();
 
@@ -634,6 +657,7 @@ int main(int argc, char* argv[]) {
 		C3D_FrameEnd(0);
 	}
 
+	aptUnhook(&apt_hook_cookie);
 	player_cleanup();
 	ui_cleanup();
 	osSetSpeedupEnable(false);

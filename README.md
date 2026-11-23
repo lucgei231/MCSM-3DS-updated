@@ -33,7 +33,7 @@ Inspired by [mcsm_portable](https://github.com/entitybtw/mcsm_portable) (PSP por
 ### v1.1.x (Fixes & QoL)
 - *v1.1.0* [x] English set as default interface language 
 - *v1.1.0* [x] Bundle assets in release
-- *v1.1.1* [ ] System sleep mode / lid close handling via `aptHook`
+- *v1.1.1* [x] System sleep mode / lid close handling via `aptHook`
 - *v1.1.2* [ ] UI sound effects (Minecraft button clicks and navigation SFX)
 - *v1.1.3* [ ] Pop-up notification overlay (*"Jesse will remember that"*)
 - *v1.1.4* [ ] Seamless black fade transitions between video scenes
@@ -104,4 +104,3 @@ Inspired by [mcsm_portable](https://github.com/entitybtw/mcsm_portable) (PSP por
 - **oreo639** - Base video playback research (3ds-theoraplayer).
 
 - **devkitPro / libctru team** - Nintendo 3DS toolchain & libraries.
-

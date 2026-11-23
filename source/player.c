@@ -22,7 +22,7 @@ static float scaleframe = 1.0f;
 static volatile bool isplaying = false;
 static bool loop_current_video = false;
 static bool frame_initialized = false;
-static bool is_paused = false;
+static volatile bool is_paused = false;
 
 static inline float getFrameScalef(float wi, float hi, float targetw, float targeth) {
     float w = targetw / wi;
@@ -177,6 +177,10 @@ void player_pause(bool pause) {
 
 bool player_is_playing(void) {
     return isplaying;
+}
+
+bool player_is_paused(void) {
+    return is_paused;
 }
 
 void player_draw_frame(float center_x, float center_y) {

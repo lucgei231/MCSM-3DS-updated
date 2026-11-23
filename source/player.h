@@ -10,6 +10,7 @@ bool player_start_stream(const char* filename, bool loop);
 void player_stop_stream(void);
 void player_pause(bool pause);
 bool player_is_playing(void);
+bool player_is_paused(void);
 
 void player_draw_frame(float center_x, float center_y);
 
