@@ -49,6 +49,7 @@ ROMFS		:=	assets
 #---------------------------------------------------------------------------------
 ARCH	:=	-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 CFLAGS	:=	-g -Wall -Wextra -mword-relocations \
+			-IE:/devkitpro/libctru/include -IE:/devkitpro/portlibs/3ds/include \
 			-ffunction-sections \
 			-Wno-unused-parameter \
 			$(ARCH)
@@ -72,7 +73,7 @@ LIBS	:= -ltheoradec -lvorbisidec -logg -lcitro2d -lcitro3d -lctru -lm
 # list of directories containing libraries, this must be the top level containing
 # include and lib
 #---------------------------------------------------------------------------------
-LIBDIRS	:= $(CTRULIB) $(PORTLIBS)
+LIBDIRS	:=	E:/devkitpro/libctru E:/devkitpro/portlibs/3ds
 
 
 #---------------------------------------------------------------------------------
