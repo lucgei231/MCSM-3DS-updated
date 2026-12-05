@@ -194,6 +194,7 @@ void enter_main_menu(void) {
 }
 
 int main(int argc, char* argv[]) {
+	fsInit();
 	romfsInit();
 	ndspInit();
 	gfxInitDefault();
@@ -664,5 +665,6 @@ int main(int argc, char* argv[]) {
 	gfxExit();
 	ndspExit();
 	romfsExit();
+	fsExit();
 	return 0;
 }

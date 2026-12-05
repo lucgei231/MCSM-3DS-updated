@@ -4,7 +4,9 @@ cd /d "%~dp0"
 
 set "DEVKITPRO=E:\devkitpro"
 set "DEVKITARM=%DEVKITPRO%\devkitARM"
-set "PATH=%DEVKITPRO%\msys2\usr\bin;%DEVKITARM%\bin;%DEVKITPRO%\portlibs\3ds\bin;%DEVKITPRO%\tools\bin;%DEVKITPRO%\tools\makerom;%PATH%"
+set "CTRULIB=%DEVKITPRO%\libctru"
+set "PORTLIBS=%DEVKITPRO%\portlibs\3ds"
+set "PATH=%DEVKITPRO%\msys2\usr\bin;%DEVKITARM%\bin;%PORTLIBS%\bin;%DEVKITPRO%\tools\bin;%DEVKITPRO%\tools\makerom;%PATH%"
 
 where make >nul 2>&1
 if errorlevel 1 (
